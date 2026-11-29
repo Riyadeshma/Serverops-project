@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServerOps Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>ServerOps.</h2>
+    <p class="subtitle">SERVER MANAGEMENT</p>
+    <a class="active">Dashboard</a>
+    <a>Servers</a>
+    <a>Automation</a>
+    <a>Deployments</a>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Dashboard Overview</h1>
+            <p>Monitor and manage your server infrastructure.</p>
+        </div>
+        <span class="status">● System Online</span>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <p>Application Status</p>
+            <h2 id="appStatus">Checking...</h2>
+        </div>
+
+        <div class="card">
+            <p>Hostname</p>
+            <h2 id="hostname">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <p>Operating System</p>
+            <h2 id="os">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <p>Python Version</p>
+            <h2 id="python">Loading...</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Server Information</h2>
+        <p>Live information retrieved from the running application.</p>
+        <div id="details">Fetching server information...</div>
+        <p id="timestamp"></p>
+        <button onclick="loadServerInfo()">Refresh Information</button>
+    </section>
+
+    <footer>ServerOps | Automated Servers Configuration and Management</footer>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
