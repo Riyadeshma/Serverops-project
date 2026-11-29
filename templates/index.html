@@ -4,60 +4,296 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ServerOps Dashboard</title>
+    <title>ServerOps | Infrastructure Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<div class="sidebar">
-    <h2>ServerOps.</h2>
-    <p class="subtitle">SERVER MANAGEMENT</p>
-    <a class="active">Dashboard</a>
-    <a>Servers</a>
-    <a>Automation</a>
-    <a>Deployments</a>
-</div>
+<aside class="sidebar">
+    <div class="brand">Server<span>Ops.</span></div>
+
+    <p class="subtitle">INFRASTRUCTURE</p>
+
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-link active" data-page="dashboard">
+            <span>▦</span> Dashboard
+        </a>
+        <a href="#" class="nav-link" data-page="servers">
+            <span>◈</span> Servers
+        </a>
+        <a href="#" class="nav-link" data-page="automation">
+            <span>⚙</span> Automation
+        </a>
+        <a href="#" class="nav-link" data-page="deployments">
+            <span>⇧</span> Deployments
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <span class="live-dot"></span> ServerOps Workspace
+    </div>
+</aside>
 
 <main>
-    <header>
-        <div>
-            <h1>Dashboard Overview</h1>
-            <p>Monitor and manage your server infrastructure.</p>
-        </div>
-        <span class="status">● System Online</span>
-    </header>
 
-    <section class="cards">
-        <div class="card">
-            <p>Application Status</p>
-            <h2 id="appStatus">Checking...</h2>
+    <!-- DASHBOARD PAGE -->
+    <section class="page active-page" id="dashboard">
+
+        <header>
+            <div>
+                <p class="eyebrow">OVERVIEW / DASHBOARD</p>
+                <h1>Infrastructure Overview</h1>
+                <p class="muted">Monitor your ServerOps application environment.</p>
+            </div>
+
+            <div class="header-right">
+                <span class="status">
+                    <span class="live-dot"></span>
+                    API <b id="apiStatus">Checking</b>
+                </span>
+                <button onclick="loadServerInfo()">↻ Refresh</button>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">SERVER MONITORING</p>
+                <h2>Your infrastructure at a glance.</h2>
+                <p>Live runtime information retrieved from the ServerOps backend.</p>
+            </div>
+            <div class="welcome-icon">⌘</div>
+        </section>
+
+        <div class="section-heading">
+            <h2>System Overview</h2>
+            <span>Live application data</span>
         </div>
 
-        <div class="card">
-            <p>Hostname</p>
-            <h2 id="hostname">Loading...</h2>
-        </div>
+        <section class="cards">
+            <div class="card">
+                <div class="card-top">APPLICATION HEALTH <span>◉</span></div>
+                <h2 id="appStatus">Checking...</h2>
+                <p>Flask API availability</p>
+            </div>
 
-        <div class="card">
-            <p>Operating System</p>
-            <h2 id="os">Loading...</h2>
-        </div>
+            <div class="card">
+                <div class="card-top">HOSTNAME <span>⌘</span></div>
+                <h2 id="hostname">Loading...</h2>
+                <p>Application runtime hostname</p>
+            </div>
 
-        <div class="card">
-            <p>Python Version</p>
-            <h2 id="python">Loading...</h2>
+            <div class="card">
+                <div class="card-top">CPU CORES <span>▤</span></div>
+                <h2 id="cpu">Loading...</h2>
+                <p>Available to the runtime</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">PYTHON VERSION <span>⌁</span></div>
+                <h2 id="python">Loading...</h2>
+                <p>Backend runtime</p>
+            </div>
+        </section>
+
+        <section class="lower-grid">
+            <div class="panel">
+                <h2>Storage Overview</h2>
+                <p>Container filesystem usage</p>
+
+                <div class="storage-number">
+                    <strong id="diskUsed">--</strong>
+                    <span>GB used</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="diskBar" class="progress-fill"></div>
+                </div>
+
+                <div class="storage-details">
+                    <span>Total: <b id="diskTotal">--</b> GB</span>
+                    <span>Free: <b id="diskFree">--</b> GB</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Environment Details</h2>
+                <p>Runtime configuration</p>
+
+                <div class="detail-row">
+                    <span>Operating System</span>
+                    <b id="os">Loading...</b>
+                </div>
+
+                <div class="detail-row">
+                    <span>OS Version</span>
+                    <b id="osVersion">Loading...</b>
+                </div>
+
+                <div class="detail-row">
+                    <span>Last Updated</span>
+                    <b id="timestamp">Loading...</b>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- SERVERS PAGE -->
+    <section class="page" id="servers">
+
+        <header>
+            <div>
+                <p class="eyebrow">INFRASTRUCTURE / SERVERS</p>
+                <h1>Server Information</h1>
+                <p class="muted">Information about the running application environment.</p>
+            </div>
+            <button onclick="loadServerInfo()">↻ Refresh</button>
+        </header>
+
+        <div class="panel">
+            <h2>Runtime Details</h2>
+            <p>Information retrieved from the Flask server API.</p>
+
+            <div class="detail-row">
+                <span>Hostname</span>
+                <b id="serverHostname">Loading...</b>
+            </div>
+
+            <div class="detail-row">
+                <span>Operating System</span>
+                <b id="serverOS">Loading...</b>
+            </div>
+
+            <div class="detail-row">
+                <span>Python Version</span>
+                <b id="serverPython">Loading...</b>
+            </div>
+
+            <div class="detail-row">
+                <span>CPU Cores</span>
+                <b id="serverCPU">Loading...</b>
+            </div>
+
+            <div class="detail-row">
+                <span>Disk Space</span>
+                <b id="serverDisk">Loading...</b>
+            </div>
+
+            <p id="serverMessage" class="page-message">Waiting for server information...</p>
         </div>
     </section>
 
-    <section class="panel">
-        <h2>Server Information</h2>
-        <p>Live information retrieved from the running application.</p>
-        <div id="details">Fetching server information...</div>
-        <p id="timestamp"></p>
-        <button onclick="loadServerInfo()">Refresh Information</button>
+
+    <!-- AUTOMATION PAGE -->
+    <section class="page" id="automation">
+
+        <header>
+            <div>
+                <p class="eyebrow">INFRASTRUCTURE / AUTOMATION</p>
+                <h1>Automation Center</h1>
+                <p class="muted">Server configuration using Ansible.</p>
+            </div>
+        </header>
+
+        <div class="welcome">
+            <div>
+                <p class="eyebrow">CONFIGURATION MANAGEMENT</p>
+                <h2>Ansible Automation</h2>
+                <p>Automating server setup and configuration tasks.</p>
+            </div>
+            <div class="welcome-icon">⚙</div>
+        </div>
+
+        <div class="panel">
+            <h2>Configuration Playbook</h2>
+            <p>Current Ansible playbook: configure-server.yml</p>
+
+            <div class="detail-row">
+                <span>Automation Tool</span>
+                <b>Ansible</b>
+            </div>
+
+            <div class="detail-row">
+                <span>Target</span>
+                <b>Local Ubuntu server</b>
+            </div>
+
+            <div class="detail-row">
+                <span>Tasks</span>
+                <b>Package update, Docker installation and service management</b>
+            </div>
+
+            <div class="detail-row">
+                <span>Verification</span>
+                <b>Docker version check</b>
+            </div>
+
+            <p class="page-message">
+                This page describes the configured playbook.
+                Live playbook execution is not connected to this dashboard.
+            </p>
+        </div>
     </section>
 
-    <footer>ServerOps | Automated Servers Configuration and Management</footer>
+
+    <!-- DEPLOYMENTS PAGE -->
+    <section class="page" id="deployments">
+
+        <header>
+            <div>
+                <p class="eyebrow">INFRASTRUCTURE / DEPLOYMENTS</p>
+                <h1>Deployment Center</h1>
+                <p class="muted">Application containerization and deployment workflow.</p>
+            </div>
+        </header>
+
+        <div class="panel">
+            <h2>Deployment Pipeline</h2>
+            <p>Technologies used in the ServerOps deployment process.</p>
+
+            <div class="pipeline-item">
+                <span class="pipeline-number">01</span>
+                <div>
+                    <h3>Git & GitHub</h3>
+                    <p>Source code management and version control.</p>
+                </div>
+            </div>
+
+            <div class="pipeline-item">
+                <span class="pipeline-number">02</span>
+                <div>
+                    <h3>Jenkins</h3>
+                    <p>Build automation and CI/CD pipeline execution.</p>
+                </div>
+            </div>
+
+            <div class="pipeline-item">
+                <span class="pipeline-number">03</span>
+                <div>
+                    <h3>Docker & Docker Hub</h3>
+                    <p>Container image creation and image storage.</p>
+                </div>
+            </div>
+
+            <div class="pipeline-item">
+                <span class="pipeline-number">04</span>
+                <div>
+                    <h3>Kubernetes</h3>
+                    <p>Application deployment and container orchestration.</p>
+                </div>
+            </div>
+
+            <p class="page-message">
+                This is the deployment workflow overview.
+                Live Jenkins and Kubernetes status is not connected to this page.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        ServerOps · Automated Servers Configuration and Management System
+    </footer>
+
 </main>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
