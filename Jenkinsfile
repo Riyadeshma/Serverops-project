@@ -9,15 +9,14 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Riyadeshma/Serverops-project.git'
+                echo 'Source code checked out from GitHub'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'sudo docker build -t serverops:latest -f docker/Dockerfile .'
-                sh 'sudo docker tag serverops:latest $DOCKER_IMAGE'
+                sh 'docker build -t serverops:latest -f docker/Dockerfile .'
+                sh 'docker tag serverops:latest $DOCKER_IMAGE'
             }
         }
 
@@ -29,9 +28,9 @@ pipeline {
                     passwordVariable: 'DOCKER_TOKEN'
                 )]) {
                     sh '''
-                        echo "$DOCKER_TOKEN" | sudo docker login -u "$DOCKER_USER" --password-stdin
-                        sudo docker push "$DOCKER_IMAGE"
-                        sudo docker logout
+                        echo "$DOCKER_TOKEN" | docker login -u "$DOCKER_USER" --password-stdin
+                        docker push "$DOCKER_IMAGE"
+                        docker logout
                     '''
                 }
             }
