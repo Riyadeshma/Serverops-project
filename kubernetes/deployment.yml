@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: serverops-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: serverops
+  template:
+    metadata:
+      labels:
+        app: serverops
+    spec:
+      containers:
+        - name: serverops
+          image: riyaa0312/serverops:latest
+          ports:
+            - containerPort: 5000
